@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABot Chat Client</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      max-height: 820px;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #dcdcdc;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Header hijau sage */
+    .chat-header {
+      background-color: #93b090;
+      color: #1f2d1e;
+      padding: 16px 20px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    /* Area daftar pesan */
+    .chat-messages {
+      flex: 1;
+      padding: 20px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background-color: #ffffff;
+    }
+
+    /* Gelembung pesan */
+    .message {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    /* Pesan user (kanan, hijau muda) */
+    .message.user {
+      align-self: flex-end;
+      background-color: #b7d1b5;
+      color: #1a2419;
+    }
+
+    /* Balasan bot (kiri) */
+    .message.bot {
+      align-self: flex-start;
+      background-color: transparent;
+      color: #2b332a;
+      padding-left: 4px;
+    }
+
+    /* Form input bawah */
+    .chat-input-area {
+      display: flex;
+      gap: 10px;
+      padding: 12px 14px;
+      border-top: 1px solid #d9e0d8;
+      background-color: #ffffff;
+    }
+
+    .chat-input-area input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #b8c7b6;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      color: #1f2d1e;
+    }
+
+    .chat-input-area input::placeholder {
+      color: #889987;
+    }
+
+    .chat-input-area input:focus {
+      border-color: #7ea37b;
+    }
+
+    .chat-input-area button {
+      width: 44px;
+      background-color: #93b090;
+      color: #1f2d1e;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .chat-input-area button:hover {
+      background-color: #82a17f;
+    }
+
+    .chat-input-area button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">ABot Chat Client</div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <form class="chat-input-area" id="chatForm">
+      <input
+        type="text"
+        id="messageInput"
+        placeholder="Tulis pesan..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="sendBtn">&gt;</button>
+    </form>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:8000/index.php";
+    const API_KEY = "qna-st407";
+
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function appendMessage(text, sender) {
+      const msgDiv = document.createElement("div");
+      msgDiv.classList.add("message", sender);
+      msgDiv.textContent = text;
+      chatMessages.appendChild(msgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text) return;
+
+      appendMessage(text, "user");
+      messageInput.value = "";
+      messageInput.disabled = true;
+      sendBtn.disabled = true;
+
+      try {
+        const url = `${API_URL}?key=${encodeURIComponent(API_KEY)}&input=${encodeURIComponent(text)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (res.ok && data.response) {
+          appendMessage(data.response, "bot");
+        } else {
+          appendMessage(`Error: ${data.message || "Gagal mendapat respons"}`, "bot");
+        }
+      } catch (err) {
+        appendMessage("Tidak dapat terhubung ke server PHP.", "bot");
+      } finally {
+        messageInput.disabled = false;
+        sendBtn.disabled = false;
+        messageInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
