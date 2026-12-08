@@ -303,4 +303,29 @@
             "Rekomendasinya tergantung kebutuhan: autocomplete cepat, refactor besar, atau bantuan memahami kode."
         ]
     }
+    ,
+    {
+        "input": "bolehkah aku bertanya",
+        "keywords": ["mau tanya", "tanya kamu", "jawab tidak", "bisa jawab", "bantu aku"],
+        "response": [
+            "Tentu saja! Silakan ketik pertanyaanmu, aku siap bantu jawab.",
+            "Boleh banget! Mau tanya seputar apa nih? Ngoding, AI tools, atau yang lain?"
+        ]
+    },
+    {
+        "input": "tutorial belajar coding",
+        "keywords": ["tutorial coding", "cara belajar coding", "belajar coding", "mulai coding"],
+        "response": [
+            "Untuk mulai belajar coding: 1) Pilih satu bahasa dulu (misal Python atau JavaScript), 2) Pahami dasar variabel, kondisi, dan perulangan, 3) Langsung praktik bikin proyek kecil sambil dibantu AI seperti Copilot atau ChatGPT!",
+            "Cara paling seru belajar ngoding sekarang adalah lewat proyek kecil: tentukan ide sederhana, minta AI jelaskan struktur kodenya baris demi baris, lalu coba modifikasi sendiri."
+        ]
+    },
+    {
+        "input": "siapa kamu",
+        "keywords": ["kamu siapa", "siapa kamu", "siapa namamu", "kenalan"],
+        "response": [
+            "Aku adalah ABot, asisten virtual berbasis teks yang siap menemani dan membantu pertanyaanmu seputar ngoding dan AI!",
+            "Halo! Aku ABot, chatbot sederhana yang dirancang untuk menjawab pertanyaanmu dengan cepat."
+        ]
+    }
 ]
